@@ -21,10 +21,10 @@ an IntyBASIC checkout:
 
     make INTYBASIC=/path/to/intybasic LIBDIR=/path/to/IntyBASIC/
 
-The output is `build/intv/fnlib-test.bin` plus `.cfg`. The cart is banked
-(`OPTION MAP 4`, one 8K bank per program), so it cannot be an Intellicart
-`.rom`; run it with `jzintv build/intv/fnlib-test` (no extension) or load the
-`.bin`/`.cfg` pair on a cart that pages ROM.
+The output is `testing/build/intv/fnlib-test.bin` plus `.cfg`. The cart is
+banked (`OPTION MAP 4`, one 8K bank per program), so it cannot be an
+Intellicart `.rom`; run it with `jzintv testing/build/intv/fnlib-test` (no
+extension) or load the `.bin`/`.cfg` pair on a cart that pages ROM.
 
 ## Run
 

@@ -11,9 +11,9 @@
 #
 #   make                 menu cart       -> $(BUILD_DIR)/intv/fnlib-test.bin + .cfg
 #   make PROG=appkey     auto-run cart   -> $(BUILD_DIR)/intv/fnlib-test-appkey.bin + .cfg
-# BUILD_DIR defaults to the repo's build/; override it to build elsewhere.
+# BUILD_DIR defaults to testing/build, where testing/Makefile builds.
 #
-BUILD_DIR ?= ../../build
+BUILD_DIR ?= ../build
 BUILD     := $(BUILD_DIR)/intv
 INTYBASIC ?= intybasic
 AS1600    ?= as1600
