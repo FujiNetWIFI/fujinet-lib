@@ -10,7 +10,7 @@ the check and the line of the C `TEST()` it came from.
 ## Build
 
 Needs IntyBASIC 1.5.2 or later (`OPTION MAP`) and `as1600`. Both are in
-defoogi, so from the repo root:
+defoogi (IntyBASIC 1.5 as `intybasic-1.5`), so from the repo root:
 
     defoogi make -C testing/intv                  # menu cart
     defoogi make -C testing/intv PROG=appkey      # one program
