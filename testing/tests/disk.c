@@ -282,6 +282,10 @@ void test_fuji_create_new(void)
   nd.createType = NEW_DISK_TYPE_PO;
   nd.numBlocks = 280;
   want = 280UL * 512;
+#elif defined(FUJI_PLATFORM_MSX)
+  nd.createType = NEW_DISK_TYPE_MSX_BLANK;
+  nd.numBlocks = 720; /* 512-byte sectors: a 360K disk */
+  want = 720UL * 512;
 #elif defined(FUJI_PLATFORM_COCO) || defined(FUJI_PLATFORM_PMD85)
   nd.numDisks = 1;
   want = 315UL * 512;
