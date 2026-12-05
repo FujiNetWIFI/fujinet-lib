@@ -17,6 +17,7 @@
  *   a04e87296  short TCP read keeps data   -> test_net2_short_read
  *   313a24845  TCP close-client result     -> test_net2_close_client
  *   0885a7e48  second TCP accept refused   -> test_net2_accept
+ *   1a9b9eb05  [adam] 1-byte 0xFC asserts  -> test_net2_channel_mode_one_byte (#1624 broke it)
  */
 
 #include "broken.h"
@@ -371,6 +372,36 @@ void test_net2_channel_mode(void)
   err = network_close(NET_JSON_URL);
   TEST("close JSON URL", err == FN_ERR_OK);
 #endif /* FN_BROKEN_network_set_parser */
+
+  END_OF_TEST();
+}
+
+/* Adam programs on fujinet-lib 4.x, and hand-rolled ones, send SET_PARSER
+ * as {0xFC, mode}: the mode in the only aux byte. */
+void test_net2_channel_mode_one_byte(void)
+{
+#ifdef FUJI_PLATFORM_ADAM
+  uint8_t unit;
+  int16_t len;
+
+  SECTION("SET_PARSER with the mode in one byte");
+
+#if defined(FN_BROKEN_network_set_parser) || defined(FN_BROKEN_bare_net_parse) \
+  || defined(FN_BROKEN_network_json_query)
+  SKIP(network_set_parser);
+#else
+  unit = network_unit(NET_JSON_URL);
+  TEST("open JSON URL",
+       network_open(NET_JSON_URL, OPEN_MODE_HTTP_GET, OPEN_TRANS_NONE) == FN_ERR_OK);
+  TEST("one-byte SET_PARSER JSON accepted",
+       NETCALL_A1(NETCMD_SET_PARSER, unit, PARSER_JSON));
+  /* Bare PARSE: network_json_parse() would send its own SET_PARSER */
+  TEST("PARSE after it succeeds", NETCALL(NETCMD_PARSE, unit));
+  len = network_json_query(NET_JSON_URL, "/slideshow/title", (char *) g.net);
+  TEST("JSON query finds /slideshow/title", len > 0);
+  TEST("close JSON URL", network_close(NET_JSON_URL) == FN_ERR_OK);
+#endif
+#endif /* FUJI_PLATFORM_ADAM */
 
   END_OF_TEST();
 }
