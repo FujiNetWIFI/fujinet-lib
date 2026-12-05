@@ -15,12 +15,12 @@ def dump(lines, start):
     """Words of the 'm <start> n' dump that follows in the log."""
     words = {}
     for line in lines:
-        m = re.match(r"^([0-9A-F]{4}):\s+(.*?)\s+#", line)
-        if not m:
+        found = re.match(r"^([0-9A-F]{4}):\s+(.*?)\s+#", line)
+        if not found:
             continue
-        addr = int(m.group(1), 16)
-        for i, w in enumerate(re.findall(r"([0-9A-F]{4})\*?", m.group(2))):
-            words[addr + i] = int(w, 16)
+        addr = int(found.group(1), 16)
+        for offset, word in enumerate(re.findall(r"([0-9A-F]{4})\*?", found.group(2))):
+            words[addr + offset] = int(word, 16)
     return words
 
 
@@ -35,16 +35,16 @@ def main(path):
     for row in range(12):
         chars, cols = "", ""
         for col in range(20):
-            w = scr.get(0x200 + row * 20 + col, 0)
-            card = (w >> 3) & 0xFF
-            ch = chr(card + 32) if w & 0x0800 == 0 and 0 <= card <= 95 else "?"
-            chars += ch
-            cols += COLOUR[w & 7] if ch != " " else " "
+            word = scr.get(0x200 + row * 20 + col, 0)
+            card = (word >> 3) & 0xFF
+            char = chr(card + 32) if word & 0x0800 == 0 and 0 <= card <= 95 else "?"
+            chars += char
+            cols += COLOUR[word & 7] if char != " " else " "
         print(f"{chars}  {cols}")
-    b = lambda a: blk.get(0x9B00 + a, 0) & 0xFF
-    done, magic = b(1), b(0)
-    run, skip, fail = b(2) | b(3) << 8, b(4) | b(5) << 8, b(6) | b(7) << 8
-    line = b(8) | b(9) << 8
+    byte = lambda offset: blk.get(0x9B00 + offset, 0) & 0xFF
+    done, magic = byte(1), byte(0)
+    run, skip, fail = byte(2) | byte(3) << 8, byte(4) | byte(5) << 8, byte(6) | byte(7) << 8
+    line = byte(8) | byte(9) << 8
     print(f"magic={magic:02X} done={done} run={run} skip={skip} fail={fail} cline={line}")
     return 0 if magic == 0xA5 and done == 1 and fail == 0 else 1
 
