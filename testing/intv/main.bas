@@ -1,7 +1,9 @@
 ' main.bas -- fujinet-lib integration tests for the Intellivision.
 ' One cart, one menu entry per fujinet-lib test program.
     OPTION MAP 4
-    INCLUDE "../../build/intv/config.bas"      ' CONST AUTORUN (0 = menu)
+    ' config.bas, names.bas and t_*.bas are generated in the build dir, which
+    ' the Makefile passes as the library path INCLUDE falls back to.
+    INCLUDE "config.bas"      ' CONST AUTORUN (0 = menu)
     GOTO start
 
     INCLUDE "harness.bas"
@@ -11,39 +13,39 @@
 ' Test programs. Segments are the ROM regions of OPTION MAP 4; the tests
 ' fill them in turn and the check names go last.
     SEGMENT 3
-    INCLUDE "../../build/intv/t_consts.bas"
+    INCLUDE "t_consts.bas"
 
     BANK 0
-    INCLUDE "../../build/intv/t_appkey.bas"
+    INCLUDE "t_appkey.bas"
     BANK 1
-    INCLUDE "../../build/intv/t_clock.bas"
+    INCLUDE "t_clock.bas"
     BANK 2
-    INCLUDE "../../build/intv/t_devlist.bas"
+    INCLUDE "t_devlist.bas"
     BANK 3
-    INCLUDE "../../build/intv/t_wifi.bas"
+    INCLUDE "t_wifi.bas"
     BANK 4
-    INCLUDE "../../build/intv/t_fujidev.bas"
+    INCLUDE "t_fujidev.bas"
     BANK 5
-    INCLUDE "../../build/intv/t_network.bas"
+    INCLUDE "t_network.bas"
     BANK 6
-    INCLUDE "../../build/intv/t_net5plus.bas"
+    INCLUDE "t_net5plus.bas"
     BANK 7
-    INCLUDE "../../build/intv/t_parserr.bas"
+    INCLUDE "t_parserr.bas"
     BANK 8
-    INCLUDE "../../build/intv/t_html.bas"
+    INCLUDE "t_html.bas"
     BANK 9
-    INCLUDE "../../build/intv/t_clipbord.bas"
+    INCLUDE "t_clipbord.bas"
     BANK 10
-    INCLUDE "../../build/intv/t_netproto.bas"
+    INCLUDE "t_netproto.bas"
     BANK 11
-    INCLUDE "../../build/intv/t_qrcode.bas"
+    INCLUDE "t_qrcode.bas"
     BANK 12
-    INCLUDE "../../build/intv/t_disk.bas"
+    INCLUDE "t_disk.bas"
     BANK 13
-    INCLUDE "../../build/intv/t_netfile.bas"
+    INCLUDE "t_netfile.bas"
 
     SEGMENT 2
-    INCLUDE "../../build/intv/names.bas"
+    INCLUDE "names.bas"
 
     SEGMENT 0
 

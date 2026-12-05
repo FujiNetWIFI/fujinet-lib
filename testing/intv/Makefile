@@ -47,8 +47,11 @@ $(BUILD)/names.bas: $(TESTS) tools/genchecks.py
 	@mkdir -p $(BUILD)
 	python3 tools/genchecks.py $(BUILD) $(TESTS)
 
-$(BUILD)/$(NAME).asm: main.bas harness.bas fnlib.bas $(BUILD)/names.bas $(BUILD)/config.bas
-	$(INTYBASIC) main.bas $@ $(LIBDIR)
+# IntyBASIC has no include path, but INCLUDE falls back to the library path:
+# use the build dir as that, so main.bas finds the generated files there.
+$(BUILD)/$(NAME).asm: main.bas harness.bas fnlib.bas fnnet.bas $(BUILD)/names.bas $(BUILD)/config.bas
+	cp $(LIBDIR)/intybasic_prologue.asm $(LIBDIR)/intybasic_epilogue.asm $(BUILD)/
+	$(INTYBASIC) main.bas $@ $(BUILD)/
 
 $(BUILD)/$(NAME).bin: $(BUILD)/$(NAME).asm
 	$(AS1600) -o $@ -l $(BUILD)/$(NAME).lst -s $(BUILD)/$(NAME).sym $<
