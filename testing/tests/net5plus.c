@@ -17,7 +17,7 @@
  *   a04e87296  short TCP read keeps data   -> test_net2_short_read
  *   313a24845  TCP close-client result     -> test_net2_close_client
  *   0885a7e48  second TCP accept refused   -> test_net2_accept
- *   1a9b9eb05  [adam] 1-byte 0xFC asserts  -> test_net2_channel_mode_one_byte (#1624 broke it)
+ *   1a9b9eb05  1-byte SET_PARSER asserts   -> test_net2_channel_mode_one_byte (#1624 broke it)
  */
 
 #include "broken.h"
@@ -376,11 +376,11 @@ void test_net2_channel_mode(void)
   END_OF_TEST();
 }
 
-/* Adam programs on fujinet-lib 4.x, and hand-rolled ones, send SET_PARSER
- * as {0xFC, mode}: the mode in the only aux byte. */
+/* fujinet-lib 4.x on Adam and Apple II sends SET_PARSER as {0xFC, mode}.
+ * A fixed frame always carries aux2, which is where SIO wants the mode. */
 void test_net2_channel_mode_one_byte(void)
 {
-#ifdef FUJI_PLATFORM_ADAM
+#if FUJI_VARIABLE_LEN_PACKETS
   uint8_t unit;
   int16_t len;
 
@@ -401,7 +401,7 @@ void test_net2_channel_mode_one_byte(void)
   TEST("JSON query finds /slideshow/title", len > 0);
   TEST("close JSON URL", network_close(NET_JSON_URL) == FN_ERR_OK);
 #endif
-#endif /* FUJI_PLATFORM_ADAM */
+#endif /* FUJI_VARIABLE_LEN_PACKETS */
 
   END_OF_TEST();
 }
