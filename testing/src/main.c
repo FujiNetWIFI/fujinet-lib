@@ -159,7 +159,7 @@ int main(void)
   test_net2_udp_get_remote();
   test_net2_udp_round_trip();
   test_net2_channel_mode();
-  test_net2_channel_mode_one_byte();
+  test_net2_channel_mode_aux1();
 #endif // NETWORK2_TESTS
 
 #if HTML_TESTS
