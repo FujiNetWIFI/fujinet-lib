@@ -2,7 +2,7 @@
 
 // Sends a variable length packet with data on systems that have
 // variable length packets, otherwise uses the aux1/aux2 bytes to
-// encode the length of the data using native byte endianness.
+// encode the length of the data in the bus's byte order.
 bool fuji_devcall_vld(uint8_t device, uint8_t cmd, const void *data, uint16_t data_len)
 {
   bool success;

@@ -70,32 +70,11 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields,
     header_len = 2;
   }
 
-  // DriveWire wants 16 and 32 bit values high byte first, but they
-  // were split into the aux bytes low byte first.
   aux = &fb_packet[header_len];
-  switch (fields & 0x07) {
-  case FUJI_FIELD_B12:
-  case FUJI_FIELD_B12_B34:
-    aux[0] = aux2;
-    aux[1] = aux1;
-    aux[2] = aux4;
-    aux[3] = aux3;
-    break;
-
-  case FUJI_FIELD_C1234:
-    aux[0] = aux4;
-    aux[1] = aux3;
-    aux[2] = aux2;
-    aux[3] = aux1;
-    break;
-
-  default:
-    aux[0] = aux1;
-    aux[1] = aux2;
-    aux[2] = aux3;
-    aux[3] = aux4;
-    break;
-  }
+  aux[0] = aux1;
+  aux[1] = aux2;
+  aux[2] = aux3;
+  aux[3] = aux4;
 
   bus_ready();
   dwwrite(fb_packet, header_len + numbytes);

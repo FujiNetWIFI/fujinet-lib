@@ -36,10 +36,11 @@ enum {
  *     aux1 = a1, aux2 = a2 (8-bit each)
  *
  *   DEVCALL_B12(dev, cmd, u16)
- *     aux1 = low byte, aux2 = high byte of u16
+ *     aux1 = low byte, aux2 = high byte of u16 (swapped if FUJI_BUS_BIG_ENDIAN)
  *
  *   DEVCALL_C1234(dev, cmd, u32)
- *     aux1 = byte 0, aux2 = byte 1, aux3 = byte 2, aux4 = byte 3
+ *     aux1 = byte 0, aux2 = byte 1, aux3 = byte 2, aux4 = byte 3 (reversed if
+ *     FUJI_BUS_BIG_ENDIAN)
  *
  *   DEVCALL_B12_D(dev, cmd, u16, data, len)
  *     aux1/aux2 = u16, and data block included
@@ -57,7 +58,7 @@ enum {
 
 // Sends a variable length packet with data on systems that have
 // variable length packets, otherwise uses the aux1/aux2 bytes to
-// encode the length of the data using native byte endianness.
+// encode the length of the data in the bus's byte order.
 extern bool fuji_devcall_vld(uint8_t device, uint8_t cmd, const void *data, uint16_t data_len);
 #define DEVCALL_VLD(dev, cmd, data, len) fuji_devcall_vld(dev, cmd, data, len)
 

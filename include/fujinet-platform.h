@@ -9,6 +9,9 @@
 /* FUJI_BUS_CALL_PORTIO: route fuji_bus_call() to fuji_bus_call_portio(), which needs the
    platform's port_*() functions */
 
+/* FUJI_BUS_BIG_ENDIAN: 1 when the FujiNet on this bus wants 16 and 32 bit aux values high
+   byte first, whatever the CPU's own order (DriveWire: CoCo, PMD 85) */
+
 /* FUJI_NETWORK_READ_MAX, FUJI_NETWORK_WRITE_MAX: most bytes one network_bus_read() or
    network_bus_write() can move, 0 for no limit */
 
@@ -35,6 +38,7 @@
 #define FUJI_PLATFORM_COCO
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_VARIADIC
 #define FUJI_VARIABLE_LEN_PACKETS 0
+#define FUJI_BUS_BIG_ENDIAN       1
 #define FUJI_MAX_DISKS            4
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -48,6 +52,7 @@
 #define FUJI_PLATFORM_APPLE2
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_VARIADIC
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            10
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -61,6 +66,7 @@
 #define FUJI_PLATFORM_ATARI
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX2
 #define FUJI_VARIABLE_LEN_PACKETS 0
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -74,6 +80,7 @@
 #define FUJI_PLATFORM_ATARI5200
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     1024 /* the cart mailbox is smaller than a caller's buffer */
@@ -87,6 +94,7 @@
 #define FUJI_PLATFORM_C64
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_VARIADIC
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          65
 #define FUJI_NETWORK_READ_MAX     0
@@ -100,6 +108,7 @@
 #define FUJI_PLATFORM_MSX
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -113,6 +122,7 @@
 #define FUJI_PLATFORM_LYNX
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -126,6 +136,7 @@
 #define FUJI_PLATFORM_MSDOS
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -139,6 +150,7 @@
 #define FUJI_PLATFORM_ADAM
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            4
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -152,6 +164,7 @@
 #define FUJI_PLATFORM_COLECO
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     1024 /* the cart mailbox is smaller than a caller's buffer */
@@ -165,6 +178,7 @@
 #define FUJI_PLATFORM_NES
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     1024 /* the cart mailbox is smaller than a caller's buffer */
@@ -179,6 +193,7 @@
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_BUS_CALL_PORTIO
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -193,6 +208,7 @@
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_BUS_CALL_PORTIO
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -207,6 +223,7 @@
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_BUS_CALL_PORTIO
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -221,6 +238,7 @@
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_BUS_CALL_PORTIO
 #define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
 #define FUJI_MAX_DISKS            8
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -234,6 +252,7 @@
 #define FUJI_PLATFORM_PMD85
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
 #define FUJI_VARIABLE_LEN_PACKETS 0
+#define FUJI_BUS_BIG_ENDIAN       1
 #define FUJI_MAX_DISKS            4
 #define MAX_PASSWORD_LEN          64
 #define FUJI_NETWORK_READ_MAX     0
@@ -255,6 +274,9 @@
 #endif
 #ifndef FUJI_VARIABLE_LEN_PACKETS
 #error "Platform did not set FUJI_VARIABLE_LEN_PACKETS"
+#endif
+#ifndef FUJI_BUS_BIG_ENDIAN
+#error "Platform did not set FUJI_BUS_BIG_ENDIAN"
 #endif
 #ifndef FUJI_MAX_DISKS
 #error "Platform did not set FUJI_MAX_DISKS"
