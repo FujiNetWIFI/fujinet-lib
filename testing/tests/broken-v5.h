@@ -1,5 +1,8 @@
 #if FNLIB_VERSION_MAJOR >= 5
 
+/* Declared in fujinet-fuji.h, defined nowhere yet (#331) */
+#define FN_BROKEN_fuji_get_device_enabled_status
+
 /* The second client needs N3; the Adam has only N1 and N2 */
 #ifdef BUILD_ADAM
 #define FN_BROKEN_network_accept_second_client
