@@ -26,4 +26,11 @@ extern uint8_t __CALLEE__  dwread(uint8_t *buf, uint16_t count);
  */
 extern uint8_t __CALLEE__  dwwrite(const uint8_t *buf, uint16_t count);
 
+
+/**
+ * @brief Discard any unread data from DriveWire
+ * @return none
+ */
+extern void __FASTCALL__  dwdiscard(void);
+
 #endif /* DW_H */

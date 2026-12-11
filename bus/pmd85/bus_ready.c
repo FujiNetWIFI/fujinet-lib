@@ -10,22 +10,15 @@
 #include "dw.h"
 #include <fujinet-commands.h>
 
+static const uint8_t ready_cmd[] = { OP_FUJI, FUJICMD_DEVICE_READY };
+
 void bus_ready(void)
 {
-    struct _readycmd
-    {
-        uint8_t opcode;
-        uint8_t command;
-    } rc;
+    uint8_t r;
 
-    uint8_t z = 0, r = 0;
-    
-    rc.opcode = OP_FUJI;
-    rc.command = FUJICMD_DEVICE_READY;
-    
-    while (!z)
+    do
     {
-        dwwrite((uint8_t *)&rc, sizeof(rc));
-        z = dwread(&r, sizeof(r));
-    }  
+        dwdiscard();
+        dwwrite((uint8_t *)ready_cmd,sizeof(ready_cmd));
+    } while (!dwread(&r,sizeof(r)));
 }

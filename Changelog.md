@@ -7,6 +7,7 @@
 - [s100] Add the S-100 target (s100-cpm), 8080 code for the FujiNet S-100 card
 - [coco] network_has_proceed() recognizes the FujiDOS 1.1 bit-banger ROMs, and network_proceed() works on the fujiversal cart (needs fujinet-firmware #2577 and fujinet-bus-controller-firmware #57)
 - [pmd85] network_bus_read() returns 0 when the READ itself fails instead of the requested length of zeros
+- [pmd85] bus_ready() discards unread Becker data first, so bytes left from an earlier reply aren't taken as the ready answer
 
 ## [5.1.1] 2026-11-11
 
