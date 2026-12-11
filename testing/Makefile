@@ -258,7 +258,7 @@ $(PMD85_MRMMNGR) $(R2R_PD)/$(PMD85_MENU_MRM) -fa $(R2R_PD)/$(1).bin -fn '$(1).?'
 endef
 
 pmd85/r2r-post:: $(PMD85_MRMMNGR)
-	$(PMD85_MRMMNGR) $(R2R_PD)/$(PMD85_MENU_MRM) -ic -is 256
+	$(PMD85_MRMMNGR) $(R2R_PD)/$(PMD85_MENU_MRM) -ic -is 384
 	$(foreach f,$(filter-out %.lib,$(PRODUCTS)),$(call pmd85-mrm-add,$(f)))
 	$(PMD85_MRMMNGR) $(R2R_PD)/$(PMD85_MENU_MRM) -c
 endif
