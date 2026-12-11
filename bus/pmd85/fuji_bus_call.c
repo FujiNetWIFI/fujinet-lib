@@ -1,6 +1,7 @@
 #include <fujinet-int.h>
 #include <fujinet-bus.h>
 #include <fujinet-commands.h>
+#include <fujinet-fuji.h>
 
 #include "fujinet-fuji-pmd85.h"
 #include "fujinet-network-pmd85.h"
@@ -9,11 +10,16 @@
 // opcode, unit (network only), command, then up to 4 aux bytes
 static uint8_t fb_packet[7];
 
-// The firmware puts some 16 and 32 bit values at the start of a data
-// or reply block in bus order, which on DriveWire is high byte first.
+// Where payload_int_size()'s value starts in the block; only reply
+// values are past the start
+static uint8_t payload_offset;
+
+// The firmware puts some 16 and 32 bit values in a data or reply
+// block in bus order, which on DriveWire is high byte first.
 // Returns the size of that value, 0 if the command has none.
-static uint8_t payload_int_size(uint8_t device, uint8_t fuji_cmd)
+static uint8_t payload_int_size(uint8_t device, uint8_t fuji_cmd, uint8_t aux2)
 {
+  payload_offset = 0;
   if (device == FUJI_DEVICEID_FUJINET) {
     switch (fuji_cmd) {
     case FUJICMD_OPEN_APPKEY: // creator id
@@ -23,6 +29,12 @@ static uint8_t payload_int_size(uint8_t device, uint8_t fuji_cmd)
     case FUJICMD_BASE64_ENCODE_LENGTH:
     case FUJICMD_BASE64_DECODE_LENGTH:
     case FUJICMD_QRCODE_LENGTH:
+      return 4;
+
+    case FUJICMD_READ_DIR_ENTRY: // file size, after the timestamp
+      if (!(aux2 & FUJI_DIR_FLAG_ADDITIONAL_DATA))
+        return 0;
+      payload_offset = sizeof(FujiDirEntryTimestamp);
       return 4;
     }
   }
@@ -100,8 +112,8 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields,
   bus_ready();
   dwwrite(fb_packet, header_len + numbytes);
 
-  wide = payload_int_size(device, fuji_cmd);
-  if (buf_length < wide)
+  wide = payload_int_size(device, fuji_cmd, aux2);
+  if (buf_length < payload_offset + wide)
     wide = 0;
 
   if ((fields & FUJI_FIELD_DATA) && buf && buf_length) {
@@ -141,6 +153,7 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields,
   }
 
   if (reply && wide) {
+    reply += payload_offset;
     for (idx = 0; idx < wide / 2; idx++) {
       tmp = reply[idx];
       reply[idx] = reply[wide - 1 - idx];
