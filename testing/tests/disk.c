@@ -355,3 +355,45 @@ void test_fuji_create_new(void)
 
   END_OF_TEST();
 }
+
+/* D4; the Adam's FujiNet takes the drive's AdamNet number */
+#ifdef FUJI_PLATFORM_ADAM
+#define ENABLE_TEST_DEVICE 7
+#else
+#define ENABLE_TEST_DEVICE (FUJI_DEVICEID_DISK + 3)
+#endif
+
+void test_fuji_device_enabled_status(void)
+{
+#ifdef FUJI_PLATFORM_ADAM
+  bool success;
+  bool enabled;
+#endif
+
+  SECTION("fuji_get_device_enabled_status");
+
+#ifdef FN_BROKEN_fuji_get_device_enabled_status
+  SKIP(fuji_get_device_enabled_status);
+#else
+  /* Only the Adam's FujiNet turns a drive off; elsewhere every drive is on */
+#ifdef FUJI_PLATFORM_ADAM
+  success = fuji_enable_device(ENABLE_TEST_DEVICE);
+  TEST("fuji_enable_device (D4) succeeds", success);
+#endif
+  TEST("an enabled drive reports enabled",
+       fuji_get_device_enabled_status(ENABLE_TEST_DEVICE));
+
+#ifdef FUJI_PLATFORM_ADAM
+  success = fuji_disable_device(ENABLE_TEST_DEVICE);
+  TEST("fuji_disable_device (D4) succeeds", success);
+  enabled = fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
+  /* Turn it back on before the check, which stops the run when it fails */
+  fuji_enable_device(ENABLE_TEST_DEVICE);
+  TEST("a disabled drive reports disabled", !enabled);
+  TEST("turned back on, it reports enabled",
+       fuji_get_device_enabled_status(ENABLE_TEST_DEVICE));
+#endif
+#endif /* FN_BROKEN_fuji_get_device_enabled_status */
+
+  END_OF_TEST();
+}

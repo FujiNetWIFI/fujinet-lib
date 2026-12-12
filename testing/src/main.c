@@ -118,6 +118,7 @@ int main(void)
   /* disk.h */
   test_fuji_copy_file();
   test_fuji_create_new();
+  test_fuji_device_enabled_status();
 #endif // DISK_TESTS
 
 #if QRCODE_TESTS
