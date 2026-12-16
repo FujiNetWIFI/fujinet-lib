@@ -2,9 +2,8 @@
 #define FUJINET_BUS_ZXSPECTRUM_H
 
 /* Mirrors the card firmware's headers in fujinet-firmware's pico/zxspectrum/firmware/include/
-   (fuji_mailbox.h, zx_card.h; the settings bits of zx_service.h are in fujinet-zxspectrum.h).
-   The card pages its window into $0000-$3FFF; a call shows the mailbox page at $2000 through
-   window slot 2. */
+   (fuji_mailbox.h, zx_card.h). The card pages its window into $0000-$3FFF; a call shows the
+   mailbox page at $2000 through window slot 2. */
 
 #include <fujinet-bus.h>
 
@@ -31,15 +30,18 @@
 #define FN_MAGIC0    (*(volatile uint8_t *) 0x2409)
 #define FN_MAGIC1    (*(volatile uint8_t *) 0x240A)
 #define FN_PROTOVER  (*(volatile uint8_t *) 0x240B)
-#define FN_LINK      (*(volatile uint8_t *) 0x2415)
-#define FN_MODEL     (*(volatile uint8_t *) 0x2420)
-#define FN_KIND      (*(volatile uint8_t *) 0x2421)
-#define FN_CMDSEQ    (*(volatile uint8_t *) 0x2423)
-#define FN_CMDERR    (*(volatile uint8_t *) 0x2424)
-#define FN_SETTINGS  (*(volatile uint8_t *) 0x2430)
-#define FN_FORCED    (*(volatile uint8_t *) 0x2431)
+#define FN_CMDSEQ    (*(volatile uint8_t *) 0x2423)  /* echoes FNR_CARD_SEQ when done */
 
 #define FN_PROTO_VER   1
+
+/* FN_BOOTSTAT values. */
+enum FnBootState
+{
+  FN_BOOT_IDLE   = 0,
+  FN_BOOT_XFER   = 1,
+  FN_BOOT_READY  = 2,
+  FN_BOOT_FAILED = 0x80
+};
 
 /* ---- Spectrum -> card: register writes and the TX stream ---- */
 #define FN_REGS      ((volatile uint8_t *) 0x2500)  /* write V to +n: register n = V */
@@ -55,6 +57,18 @@ enum FnReg
   FNR_CARD_ARG = 0x14,
   FNR_CARD_CMD = 0x1C,
   FNR_CARD_SEQ = 0x1D
+};
+
+/* A card command: its argument at FNR_CARD_ARG, the command, then a new sequence number. */
+enum FnCardCmd
+{
+  FN_CARD_RESET = 1
+};
+
+/* FN_CARD_RESET's argument. */
+enum FnResetTo
+{
+  FN_RESET_STAGED = 2   /* the cartridge the card fetched */
 };
 
 /* TX stream: NPARAM x { size byte (1|2|4), little-endian value }, then the raw payload. */
