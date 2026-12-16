@@ -480,7 +480,8 @@ enum FujiCartControl
 };
 #endif
 
-#if defined(FUJI_PLATFORM_NES) || defined(FUJI_PLATFORM_COLECO)
+#if defined(FUJI_PLATFORM_NES) || defined(FUJI_PLATFORM_COLECO) \
+ || defined(FUJI_PLATFORM_ZXSPECTRUM)
 /* fuji_user_rom_status() values */
 enum FujiUserRomState
 {
@@ -494,8 +495,8 @@ typedef struct
 {
   uint8_t percent;  /* 0-100 */
   uint8_t error;    /* the cartridge's code when FAILED */
-  uint32_t got;     /* bytes received; 0 on ColecoVision */
-  uint32_t total;   /* image size; 0 until the transfer starts, and on ColecoVision */
+  uint32_t got;     /* bytes received; 0 on ColecoVision and the ZX Spectrum */
+  uint32_t total;   /* image size; 0 until the transfer starts, and on those two */
 } FujiUserRomProgress;
 
 /**
@@ -506,12 +507,14 @@ extern uint8_t fuji_user_rom_status(FujiUserRomProgress *progress);
 #endif
 
 #if defined(FUJI_PLATFORM_COCO) || defined(FUJI_PLATFORM_MSX) \
- || defined(FUJI_PLATFORM_NES) || defined(FUJI_PLATFORM_COLECO)
+ || defined(FUJI_PLATFORM_NES) || defined(FUJI_PLATFORM_COLECO) \
+ || defined(FUJI_PLATFORM_ZXSPECTRUM)
 /**
  * @brief Switches the FujiNet cartridge to its user ROM, as CONFIG does to boot it.
  * CoCo: the cartridge then pulses RESET; without one (e.g. a Becker port) this
  * returns. MSX: jumps to 0 afterward, the way CONFIG does, so it never returns.
  * NES, ColecoVision: starts the image once fuji_user_rom_status() is READY; never returns.
+ * ZX Spectrum: the card resets into the image; returns if it has none.
  */
 extern void fuji_enable_user_rom(void);
 #endif

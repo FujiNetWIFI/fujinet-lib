@@ -33,6 +33,7 @@ jobs:
           - pmd85
           - s100-cpm
           - trs80m1
+          - zxspectrum
 
     container:
       image: fozztexx/defoogi:1.4.8

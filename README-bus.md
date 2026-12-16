@@ -9,6 +9,7 @@ Platforms with true bi-directional variable payload length:
 * NES (FujiNet cartridge mailbox)
 * TRS-80 Model I (FujiNet card pipe)
 * S-100 (FujiNet card pipe)
+* ZX Spectrum (FujiNet card mailbox)
 * C64
 * Lynx
 

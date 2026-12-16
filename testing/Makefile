@@ -111,6 +111,8 @@ LDFLAGS_EXTRA_COCO = --org=0E00 --limit=7C00
 LDFLAGS_EXTRA_ADAM = -pragma-define:CRT_ON_EXIT=0xFC30
 # No DOS file calls, so the tests also run from a boot disk with no DOS loaded
 LDFLAGS_EXTRA_TRS80M1 = -lndos
+# No DOS file calls: a tape has no DOS
+LDFLAGS_EXTRA_ZXSPECTRUM = -lndos
 
 TESTS_DIR = tests
 TESTS_LIB = fnlib-test
@@ -138,6 +140,7 @@ LIBS_EXTRA_H89_CPM = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_H89_HDOS = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_S100_CPM = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_TRS80M1 = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
+LIBS_EXTRA_ZXSPECTRUM = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 
 # If you need to add extra platform-specific steps, do it below:
 #   coco/r2r:: coco/custom-step1
