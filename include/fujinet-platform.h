@@ -33,6 +33,9 @@
 /* FUJI_NATIVE_EOL: the line ending of the FujiNet's bus, its nativeEOL(); cc65's "\n" is
    already native on the Atari and C64 */
 
+/* FUJI_JIFFY_HZ: the jiffy rate fuji_sleep_ms() counts in, 50 or 60; 0 where it asks at run
+   time */
+
 /* Every platform sets every switch except FUJI_BUS_CALL_PORTIO; there are no defaults. */
 #if defined(_CMOC_VERSION_)
 #define FUJI_PLATFORM_COCO
@@ -47,6 +50,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_BOOLS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__APPLE2__)
 #define FUJI_PLATFORM_APPLE2
@@ -61,6 +65,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_BOOLS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__ATARI__)
 #define FUJI_PLATFORM_ATARI
@@ -75,6 +80,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_BOOLS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__ATARI5200__)
 #define FUJI_PLATFORM_ATARI5200
@@ -89,6 +95,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__C64__)
 #define FUJI_PLATFORM_C64
@@ -103,6 +110,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_IEC
 #define FUJI_NATIVE_EOL           "\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__MSX__)
 #define FUJI_PLATFORM_MSX
@@ -117,6 +125,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             0  /* decided at run time */
 
 #elif defined(__LYNX__)
 #define FUJI_PLATFORM_LYNX
@@ -131,6 +140,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_BOOLS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__DOS__) || defined(MSDOS)
 #define FUJI_PLATFORM_MSDOS
@@ -145,6 +155,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__ADAM__) || defined(__COLECOADAM__)
 #define FUJI_PLATFORM_ADAM
@@ -159,6 +170,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_BOOLS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__COLECO__)
 #define FUJI_PLATFORM_COLECO
@@ -173,6 +185,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__NES__)
 #define FUJI_PLATFORM_NES
@@ -187,6 +200,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__TRS80M2__)
 #define FUJI_PLATFORM_MODEL2
@@ -202,6 +216,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__H89__) || defined(__HDOS__)
 #define FUJI_PLATFORM_H89
@@ -217,6 +232,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__TRS80M1__)
 #define FUJI_PLATFORM_TRS80M1
@@ -232,6 +248,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__S100__)
 #define FUJI_PLATFORM_S100
@@ -247,6 +264,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r\n"
+#define FUJI_JIFFY_HZ             60
 
 #elif defined(__PMD85__)
 #define FUJI_PLATFORM_PMD85
@@ -261,6 +279,7 @@
 #define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_BOOLS
 #define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
 #define FUJI_NATIVE_EOL           "\r"
+#define FUJI_JIFFY_HZ             50
 
 #else
 #error "Building on unknown platform"
@@ -301,6 +320,9 @@
 #endif
 #ifndef FUJI_NATIVE_EOL
 #error "Platform did not set FUJI_NATIVE_EOL"
+#endif
+#ifndef FUJI_JIFFY_HZ
+#error "Platform did not set FUJI_JIFFY_HZ"
 #endif
 
 #endif /* FUJINET_PLATFORM_H */

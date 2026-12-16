@@ -27,6 +27,7 @@
     },
     "include/fujinet-platform.h": {
       "allow": [
+	"FUJI_JIFFY_HZ",
 	"FUJI_MAX_DISKS",
 	"FUJI_NATIVE_EOL",
 	"FUJI_NETWORK_READ_MAX",
