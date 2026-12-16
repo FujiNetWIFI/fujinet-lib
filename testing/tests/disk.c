@@ -356,43 +356,45 @@ void test_fuji_create_new(void)
   END_OF_TEST();
 }
 
-/* D4; the Adam's FujiNet takes the drive's AdamNet number */
-#ifdef FUJI_PLATFORM_ADAM
-#define ENABLE_TEST_DEVICE 7
-#else
+/* D4: every platform has at least four drives */
 #define ENABLE_TEST_DEVICE (FUJI_DEVICEID_DISK + 3)
-#endif
 
 void test_fuji_device_enabled_status(void)
 {
-#ifdef FUJI_PLATFORM_ADAM
-  bool success;
-  bool enabled;
-#endif
+#ifdef FN_BROKEN_fuji_get_device_enabled_status
+  SECTION("fuji_get_device_enabled_status");
+  SKIP(fuji_get_device_enabled_status);
+#else
+  bool slots_read;
+  bool was_enabled;
+  bool turned_off;
+  bool reports_off;
+  bool turned_on;
+  bool reports_on;
 
   SECTION("fuji_get_device_enabled_status");
 
-#ifdef FN_BROKEN_fuji_get_device_enabled_status
-  SKIP(fuji_get_device_enabled_status);
-#else
-  /* Only the Adam's FujiNet turns a drive off; elsewhere every drive is on */
-#ifdef FUJI_PLATFORM_ADAM
-  success = fuji_enable_device(ENABLE_TEST_DEVICE);
-  TEST("fuji_enable_device (D4) succeeds", success);
-#endif
-  TEST("an enabled drive reports enabled",
-       fuji_get_device_enabled_status(ENABLE_TEST_DEVICE));
+  slots_read = fuji_get_device_slots(g.dslots.devices, FUJI_MAX_DISKS);
+  TEST("fuji_get_device_slots succeeds", slots_read);
+  /* The Apple II's FujiNet unmounts a drive it turns off */
+  if (g.dslots.devices[3].file[0]) {
+    printf("  D4 holds a disk\n");
+    SKIP(fuji_get_device_enabled_status);
+  }
 
-#ifdef FUJI_PLATFORM_ADAM
-  success = fuji_disable_device(ENABLE_TEST_DEVICE);
-  TEST("fuji_disable_device (D4) succeeds", success);
-  enabled = fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
-  /* Turn it back on before the check, which stops the run when it fails */
-  fuji_enable_device(ENABLE_TEST_DEVICE);
-  TEST("a disabled drive reports disabled", !enabled);
-  TEST("turned back on, it reports enabled",
-       fuji_get_device_enabled_status(ENABLE_TEST_DEVICE));
-#endif
+  /* A failed check ends the run, so D4 is put back before any check */
+  was_enabled = fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
+  turned_off = fuji_disable_device(ENABLE_TEST_DEVICE);
+  reports_off = !fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
+  turned_on = fuji_enable_device(ENABLE_TEST_DEVICE);
+  reports_on = fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
+  if (!was_enabled)
+    fuji_disable_device(ENABLE_TEST_DEVICE);
+
+  TEST("fuji_disable_device (D4) succeeds", turned_off);
+  TEST("a disabled drive reports disabled", reports_off);
+  TEST("fuji_enable_device (D4) succeeds", turned_on);
+  TEST("an enabled drive reports enabled", reports_on);
 #endif /* FN_BROKEN_fuji_get_device_enabled_status */
 
   END_OF_TEST();
