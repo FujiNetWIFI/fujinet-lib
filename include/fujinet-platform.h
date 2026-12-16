@@ -250,6 +250,21 @@
 #define FUJI_NATIVE_EOL           "\r\n"
 #define FUJI_JIFFY_HZ             60
 
+#elif defined(__SPECTRUM__)
+#define FUJI_PLATFORM_ZXSPECTRUM
+#define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
+#define FUJI_VARIABLE_LEN_PACKETS 1
+#define FUJI_BUS_BIG_ENDIAN       0
+#define FUJI_MAX_DISKS            8
+#define MAX_PASSWORD_LEN          64
+#define FUJI_NETWORK_READ_MAX     1024 /* the card's mailbox reply window */
+#define FUJI_NETWORK_WRITE_MAX    317
+#define FUJI_NEW_DISK_FORMAT      FUJI_NEW_DISK_SECTORS
+#define FUJI_DIR_ENTRY_FORMAT     FUJI_DIR_ENTRY_FLAGS
+#define FUJI_STATUS_FORMAT        FUJI_STATUS_BYTES
+#define FUJI_NATIVE_EOL           "\r"
+#define FUJI_JIFFY_HZ             50
+
 #elif defined(__S100__)
 #define FUJI_PLATFORM_S100
 #define FUJI_BUS_CALL_ARGS        FUJI_BUS_CALL_ARGS_AUX4
