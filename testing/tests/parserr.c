@@ -398,10 +398,8 @@ void test_set_parser_invalid_mode(void)
   err = network_open(NET_JSON_URL, OPEN_MODE_HTTP_GET, OPEN_TRANS_NONE);
   TEST("open JSON URL", err == FN_ERR_OK);
 
-  /* PARSER_NONE through _XML are 0..3; anything else falls through to
-   * fujicore_set_parser's default: arm. */
-  err = network_set_parser(NET_JSON_URL, PARSER_XML + 1);
-  TEST("set_parser with mode 4 reports an error", err != FN_ERR_OK);
+  err = network_set_parser(NET_JSON_URL, -1);
+  TEST("set_parser with mode -1 reports an error", err != FN_ERR_OK);
 
   TEST_ALIVE("FujiNet still responding after an invalid parser mode");
 
