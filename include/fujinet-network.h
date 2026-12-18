@@ -41,6 +41,7 @@ enum {
   PARSER_JSON = 1,
   PARSER_HTML = 2,
   PARSER_XML = 3,
+  PARSER_IMAGE = 4,
 };
 
 /**
@@ -465,7 +466,7 @@ FN_ERR network_set_parameter(const char *devicespec, uint8_t param, uint8_t valu
 FN_ERR network_get_dstats(const char *devicespec, uint8_t cmd, uint8_t *dstats);
 
 /**
- * @brief  Set the parser: PARSER_NONE, _JSON, _HTML or _XML
+ * @brief  Set the parser: PARSER_NONE, _JSON, _HTML, _XML or _IMAGE
  * @param  devicespec pointer to device specification, e.g. "N1:HTTPS://fujinet.online/"
  * @param  parser to set
  * @return fujinet-network error code (See FN_ERR_* values)
