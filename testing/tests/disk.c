@@ -355,3 +355,47 @@ void test_fuji_create_new(void)
 
   END_OF_TEST();
 }
+
+/* D4: every platform has at least four drives */
+#define ENABLE_TEST_DEVICE (FUJI_DEVICEID_DISK + 3)
+
+void test_fuji_device_enabled_status(void)
+{
+#ifdef FN_BROKEN_fuji_get_device_enabled_status
+  SECTION("fuji_get_device_enabled_status");
+  SKIP(fuji_get_device_enabled_status);
+#else
+  bool slots_read;
+  bool was_enabled;
+  bool turned_off;
+  bool reports_off;
+  bool turned_on;
+  bool reports_on;
+
+  SECTION("fuji_get_device_enabled_status");
+
+  slots_read = fuji_get_device_slots(g.dslots.devices, FUJI_MAX_DISKS);
+  TEST("fuji_get_device_slots succeeds", slots_read);
+  /* The Apple II's FujiNet unmounts a drive it turns off */
+  if (g.dslots.devices[3].file[0]) {
+    printf("  D4 holds a disk\n");
+    SKIP(fuji_get_device_enabled_status);
+  }
+
+  /* A failed check ends the run, so D4 is put back before any check */
+  was_enabled = fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
+  turned_off = fuji_disable_device(ENABLE_TEST_DEVICE);
+  reports_off = !fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
+  turned_on = fuji_enable_device(ENABLE_TEST_DEVICE);
+  reports_on = fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
+  if (!was_enabled)
+    fuji_disable_device(ENABLE_TEST_DEVICE);
+
+  TEST("fuji_disable_device (D4) succeeds", turned_off);
+  TEST("a disabled drive reports disabled", reports_off);
+  TEST("fuji_enable_device (D4) succeeds", turned_on);
+  TEST("an enabled drive reports enabled", reports_on);
+#endif /* FN_BROKEN_fuji_get_device_enabled_status */
+
+  END_OF_TEST();
+}
