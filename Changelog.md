@@ -1,9 +1,9 @@
 # Changelog
 
-## [Unreleased] (Place WIP changes in this section until a release is done)
+## [5.1.2] 2026-12-21
 
 - [zxspectrum] Add the ZX Spectrum target for the FujiNet ZX Spectrum card
-- [msx] NewDisk is NewDiskTypedBlocks, so CONFIG can ask for a blank, MSX-DOS 1 or Nextor disk; needs the fujinet-firmware that creates MSX disks
+- [msx] NewDisk is NewDiskTypedBlocks, so CONFIG can ask for a blank, MSX-DOS 1 or Nextor disk (needs fujinet-firmware #2542)
 - [trs80m1] Add the TRS-80 Model I target for the FujiNet Model I card
 - [s100] Add the S-100 target (s100-cpm), 8080 code for the FujiNet S-100 card
 - [coco] network_has_proceed() recognizes the FujiDOS 1.1 bit-banger ROMs, and network_proceed() works on the fujiversal cart (needs fujinet-firmware #2577 and fujinet-bus-controller-firmware #57)
