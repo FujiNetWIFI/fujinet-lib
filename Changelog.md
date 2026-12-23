@@ -11,6 +11,8 @@
 - [pmd85] bus_ready() discards unread Becker data first, so bytes left from an earlier reply aren't taken as the ready answer
 - [pmd85] fuji_read_directory() with FUJI_DIR_FLAG_ADDITIONAL_DATA, and so fuji_file_stat(), return the right file size
 - `PARSER_IMAGE` parser mode, converting an image to screen data (needs fujinet-firmware #2717)
+- fuji_get_device_enabled_status() is defined; it was only declared
+- [adam] fuji_enable_device(), fuji_disable_device() and fuji_get_device_enabled_status() take a FUJI_DEVICEID_*, not only an AdamNet ID
 
 ## [5.1.1] 2026-11-11
 

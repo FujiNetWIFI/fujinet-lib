@@ -99,6 +99,11 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields,
   if (!device)
     return false;
 
+  // These name a device in aux1, which the FujiNet reads as an AdamNet ID
+  if (fuji_cmd == FUJICMD_ENABLE_DEVICE || fuji_cmd == FUJICMD_DISABLE_DEVICE
+      || fuji_cmd == FUJICMD_DEVICE_ENABLE_STATUS)
+    aux1 = fuji_remap_device(aux1);
+
   idx = 0;
   fb_packet[idx++] = fuji_cmd;
 

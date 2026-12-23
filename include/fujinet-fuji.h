@@ -306,12 +306,10 @@ bool fuji_enable_udpstream(uint16_t port, char *host);
 #define fuji_get_adapter_config_extended(ac) FUJICALL_RV(FUJICMD_GET_ADAPTERCONFIG_EXTENDED, ac, sizeof(AdapterConfigExtended))
 
 /**
- * THIS IS BOGUS. Apple and Atari both just return "true" for any device.
- * TODO: remove this if it isn't going to be properly implemented on FN.
- *       which I think it could be by looking on FN side by looking at Config
- * @return the enabled status of the given device: NOTE: ALWAYS RETURNS TRUE AT MOMENT
+ * @brief Asks whether `device`, a FUJI_DEVICEID_*, is on.
+ * @return true if it is on; false if it is off or the FujiNet doesn't answer DEVICE_ENABLE_STATUS.
  */
-bool fuji_get_device_enabled_status(uint8_t d);
+bool fuji_get_device_enabled_status(uint8_t device);
 
 /**
  * @brief Sets the buffer to the device's filename in device id `ds`
