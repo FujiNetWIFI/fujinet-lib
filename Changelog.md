@@ -13,6 +13,7 @@
 - `PARSER_IMAGE` parser mode, converting an image to screen data (needs fujinet-firmware #2717)
 - [adam] fuji_get_device_enabled_status() reports whether a drive is on (needs fujinet-firmware #2852)
 - [adam] fuji_enable_device(), fuji_disable_device() and fuji_get_device_enabled_status() take a FUJI_DEVICEID_*, not only an AdamNet ID
+- [adam] A command FujiNet refuses no longer waits out the reply timeout before failing
 
 ## [5.1.1] 2026-11-11
 
