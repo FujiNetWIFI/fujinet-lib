@@ -388,7 +388,8 @@ void test_fuji_device_enabled_status(void)
   reports_off = !fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
   turned_on = fuji_enable_device(ENABLE_TEST_DEVICE);
   reports_on = fuji_get_device_enabled_status(ENABLE_TEST_DEVICE);
-  if (!was_enabled)
+  /* Trust the first read only once the function has shown it works */
+  if (!was_enabled && reports_on)
     fuji_disable_device(ENABLE_TEST_DEVICE);
 
   TEST("fuji_disable_device (D4) succeeds", turned_off);
