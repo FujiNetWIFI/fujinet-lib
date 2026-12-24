@@ -85,6 +85,27 @@ uint8_t bus_ready(DCB *dcb, uint_fast16_t retries)
   return false;
 }
 
+/* A refused command never replies, but STATUS says it failed. A busy FujiNet
+   answers no STATUS either, so that timeout counts as a poll. */
+static bool reply_read(DCB *dcb, void *buffer, size_t length)
+{
+  uint_fast16_t polls;
+  uint8_t status;
+
+
+  for (polls = 0; polls < LONG_RETRIES; polls++) {
+    status = dcb_io(dcb, DCB_COMMAND_READ, buffer, length, 1);
+    if (status != DCB_STATUS_TIMEOUT)
+      return status == DCB_STATUS_FINISH;
+    if (dcb_io(dcb, DCB_COMMAND_STATUS, NULL, 0, 1) != DCB_STATUS_FINISH)
+      polls++;
+    else if (dcb->dev_status & ADAM_STATUS_CMD_FAILED)
+      return false;
+  }
+
+  return false;
+}
+
 bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields,
 		   uint8_t aux1, uint8_t aux2, uint8_t aux3, uint8_t aux4,
 		   const void *buf, size_t buf_length)
@@ -98,6 +119,11 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields,
   device = fuji_remap_device(device);
   if (!device)
     return false;
+
+  // These name a device in aux1, which the FujiNet reads as an AdamNet ID
+  if (fuji_cmd == FUJICMD_ENABLE_DEVICE || fuji_cmd == FUJICMD_DISABLE_DEVICE
+      || fuji_cmd == FUJICMD_DEVICE_ENABLE_STATUS)
+    aux1 = fuji_remap_device(aux1);
 
   idx = 0;
   fb_packet[idx++] = fuji_cmd;
@@ -128,8 +154,7 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields,
 
   if (fields & FUJI_FIELD_REPLY) {
     ptr = buf_length < MAX_ADAM_PACKET_REPLY ? fb_packet : (void *) buf;
-    status = dcb_io(dcb, DCB_COMMAND_READ, ptr, buf_length, LONG_RETRIES);
-    if (status != DCB_STATUS_FINISH)
+    if (!reply_read(dcb, ptr, buf_length))
       return false;
     if (ptr != buf) {
       numbytes = buf_length < dcb->len ? buf_length : dcb->len;
