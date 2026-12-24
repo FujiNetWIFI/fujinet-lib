@@ -15,6 +15,7 @@
 - [adam] fuji_enable_device(), fuji_disable_device() and fuji_get_device_enabled_status() take a FUJI_DEVICEID_*, not only an AdamNet ID
 - [adam] A command FujiNet refuses no longer waits out the reply timeout before failing
 - [coleco] A network call the cart answers after 91 s is no longer taken for the next call's reply
+- network_proceed() and network_has_proceed() link on every platform; without a proceed signal, network_proceed() returns true
 
 ## [5.1.1] 2026-11-11
 

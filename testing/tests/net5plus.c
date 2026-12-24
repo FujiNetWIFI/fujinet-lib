@@ -2,7 +2,8 @@
  * @file net5plus.c
  * @brief Coverage for the network device commands added in fujinet-lib v5:
  *        seek/tell, translation, login, timer rate, TCP accept and
- *        close-client, UDP destination/remote, channel mode and read count.
+ *        close-client, proceed, UDP destination/remote, channel mode and
+ *        read count.
  *
  * Firmware regression commits exercised here (fujinet-firmware):
  *   b8d67c34c  [sio] note/point            -> test_net2_seek_tell, test_net2_seek_errors
@@ -477,6 +478,80 @@ void test_net2_accept(void)
   network_close(CLIENT_SOCKET);
   network_close(LISTEN_SOCKET);
 #endif
+
+  END_OF_TEST();
+}
+
+/* Polls network_proceed() for secs clock seconds, stopping at the first
+ * proceed when stop is set. */
+static uint8_t saw_proceed(uint8_t secs, uint8_t stop)
+{
+  uint8_t sec, ticks, seen = 0;
+
+  clock_get_time(g.clock_fmt, SIMPLE_BINARY);
+  sec = g.clock_fmt[6];
+  for (ticks = 0; ticks < secs; ) {
+    if (network_proceed()) {
+      seen = 1;
+      if (stop)
+        break;
+    }
+    clock_get_time(g.clock_fmt, SIMPLE_BINARY);
+    if (g.clock_fmt[6] != sec) {
+      sec = g.clock_fmt[6];
+      ticks++;
+    }
+  }
+  return seen;
+}
+
+/* The firmware raises proceed while a channel has data waiting, is not
+ * connected, or has an error. */
+void test_net2_proceed(void)
+{
+  uint8_t err, retries, status;
+  uint16_t avail;
+  FN_ERR net_err;
+
+  SECTION("network_proceed");
+
+#if defined(FN_BROKEN_network_proceed) || defined(FN_BROKEN_network_accept)
+  SKIP(network_proceed);
+#else
+  if (!network_has_proceed()) {
+    TEST("without a proceed signal, network_proceed() says to check", network_proceed());
+  }
+  else {
+    err = network_open(LISTEN_SOCKET, OPEN_MODE_RW, OPEN_TRANS_NONE);
+    TEST("open listening socket", err == FN_ERR_OK);
+    err = network_open(CLIENT_SOCKET, OPEN_MODE_RW, OPEN_TRANS_NONE);
+    TEST("open client socket", err == FN_ERR_OK);
+    for (retries = 0; retries < MAX_SOCKET_RETRIES; retries++) {
+      err = network_status(LISTEN_SOCKET, &avail, &status, &net_err);
+      if (err != FN_ERR_OK || status == 1)
+        break;
+    }
+    err = network_accept(LISTEN_SOCKET);
+    TEST("accept succeeds", err == FN_ERR_OK);
+
+    /* Clear what the setup raised */
+    saw_proceed(1, 0);
+    TEST("no proceed while both ends are idle", !saw_proceed(2, 1));
+
+    err = network_write(CLIENT_SOCKET, "A", 1);
+    TEST("client writes a byte", err == FN_ERR_OK);
+    TEST("proceed reports the byte", saw_proceed(2, 1));
+
+    g.net[0] = 0;
+    TEST("listener reads the byte",
+         network_read(LISTEN_SOCKET, g.net, 1) == 1 && g.net[0] == 'A');
+    saw_proceed(1, 0);
+    TEST("no proceed once the byte is read", !saw_proceed(2, 1));
+
+    network_close(CLIENT_SOCKET);
+    network_close(LISTEN_SOCKET);
+  }
+#endif /* FN_BROKEN_network_proceed || FN_BROKEN_network_accept */
 
   END_OF_TEST();
 }
