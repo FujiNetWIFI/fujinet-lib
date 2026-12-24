@@ -471,8 +471,8 @@ FN_ERR network_get_dstats(const char *devicespec, uint8_t cmd, uint8_t *dstats);
  * @param  parser to set
  * @return fujinet-network error code (See FN_ERR_* values)
  *
- * Assumes an open connection. network_json_parse and network_html_parse
- * set the mode themselves.
+ * Assumes an open connection. network_json_parse, network_html_parse and
+ * network_image_parse set the mode themselves.
  */
 FN_ERR network_set_parser(const char *devicespec, uint8_t mode);
 
@@ -492,6 +492,24 @@ FN_ERR network_html_parse(const char *devicespec);
  * Same wire command as network_json_query; assumes network_html_parse was called.
  */
 #define network_html_query(devicespec, selector, buffer) network_json_query(devicespec, selector, buffer)
+
+/**
+ * @brief  Convert the JPEG, PNG or GIF on the currently open channel to screen data
+ * @param  devicespec pointer to device specification, e.g. "N1:HTTPS://fujinet.online/a.jpg"
+ * @param  output what to convert to, items separated by ';', e.g. "format=atari-gr9;fit=contain"
+ *         or "size=160,96;colors=4;palette=atari". lib/image/README.md in fujinet-firmware
+ *         lists them all.
+ * @return fujinet-network error code (See FN_ERR_* values), an error if output is not valid
+ *
+ * Get the result with network_read, in pieces of at most 32767 bytes. The first read waits for
+ * the conversion, which can take several seconds; to do something else meanwhile, poll
+ * network_status until there are bytes waiting or an error. If the conversion fails network_read
+ * returns 0 and fn_network_error says why; 216 is not an image FujiNet can convert.
+ *
+ * To convert again, close and reopen the channel. On fixed-length-packet platforms a full 256
+ * byte frame is sent, so up to 256 bytes from the start of output must be readable.
+ */
+FN_ERR network_image_parse(const char *devicespec, const char *output);
 
 #define network_unit_status(unit, nws) (!NETCALL_RV(FUJICMD_STATUS, unit, nws, sizeof(NetworkStatus)))
 
