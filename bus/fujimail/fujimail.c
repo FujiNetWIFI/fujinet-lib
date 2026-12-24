@@ -12,7 +12,7 @@
 uint16_t fuji_bus_call_rlen;
 
 /* The sequence comes from the card's ACKSEQ, not a local: a host reset does not reset the card.
-   Budget outlasts the card's longest (90 s network, 60 s MOUNT/COPY): ~142 T-states per pass. A timer would need interrupts. */
+   Budget outlasts the card's longest (93 s network with its link wait, 60 s MOUNT/COPY): ~142 T-states per pass. A timer would need interrupts. */
 uint8_t fn_commit(void)
 {
   uint8_t want = (uint8_t) (FN_ACKSEQ + 1);
@@ -23,7 +23,7 @@ uint8_t fn_commit(void)
     want = 1;                   /* 0 means "never used" */
   FN_REG_WRITE(FNR_SEQ, want);
 
-  for (outer = 0; outer < 9200u; outer++) {
+  for (outer = 0; outer < 9600u; outer++) {
     for (inner = 0; inner < 250u; inner++) {
       if (FN_ACKSEQ == want)
         return FN_ERRCODE;
