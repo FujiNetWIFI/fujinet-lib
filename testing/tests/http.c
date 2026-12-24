@@ -68,6 +68,9 @@ void test_network_http_get(void)
   END_OF_TEST();
 }
 
+/* The body arrives as ASCII; cc65's C64 string literals are PETSCII */
+static const uint8_t ascii_abc[] = { 0x41, 0x42, 0x43 };
+
 /* Request one byte beyond ABC so network_read must actively poll completion,
  * not just return the body. Do not print between that read and STATUS.
  * g.net holds a padded device spec for fixed 256-byte OPEN packets. */
@@ -89,7 +92,7 @@ void test_network_http_fixed_completion(void)
   err = network_status(url, &bw, &conn, &nerr);
   close_err = network_close(url);
   TEST("decoded body has exactly 3 bytes", r == 3);
-  TEST("decoded body equals ABC", memcmp(body, "ABC", 3) == 0);
+  TEST("decoded body equals ABC", memcmp(body, ascii_abc, 3) == 0);
   TEST("completion STATUS succeeds", err == FN_ERR_OK);
   TEST("no bytes remain", bw == 0);
   TEST("HTTP transaction completed", conn == 0);
@@ -116,7 +119,7 @@ void test_network_http_chunked_completion(void)
   err = network_status(url, &bw, &conn, &nerr);
   close_err = network_close(url);
   TEST("decoded body has exactly 3 bytes", r == 3);
-  TEST("decoded body equals ABC", memcmp(body, "ABC", 3) == 0);
+  TEST("decoded body equals ABC", memcmp(body, ascii_abc, 3) == 0);
   TEST("completion STATUS succeeds", err == FN_ERR_OK);
   TEST("no bytes remain", bw == 0);
   TEST("HTTP transaction completed", conn == 0);
