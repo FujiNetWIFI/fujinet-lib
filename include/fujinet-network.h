@@ -501,13 +501,8 @@ FN_ERR network_html_parse(const char *devicespec);
  *         lists them all.
  * @return fujinet-network error code (See FN_ERR_* values), an error if output is not valid
  *
- * Get the result with network_read, in pieces of at most 32767 bytes. The first read waits for
- * the conversion, which can take several seconds; to do something else meanwhile, poll
- * network_status until there are bytes waiting or an error. If the conversion fails network_read
- * returns 0 and fn_network_error says why; 216 is not an image FujiNet can convert.
- *
- * To convert again, close and reopen the channel. On fixed-length-packet platforms a full 256
- * byte frame is sent, so up to 256 bytes from the start of output must be readable.
+ * Read the result with network_read, which waits for the conversion; network_status polls it.
+ * Fixed-length-packet platforms read 256 bytes from output.
  */
 FN_ERR network_image_parse(const char *devicespec, const char *output);
 
