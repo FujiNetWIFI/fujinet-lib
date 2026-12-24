@@ -239,7 +239,8 @@ void test_fuji_device_filename(void)
        ok && g.device_filename.devices[TEST_DEVICE_SLOT].hostSlot == test_host);
 
   /* Restore original */
-  fuji_set_device_filename(mode, host_slot, TEST_DEVICE_SLOT, g.device_filename.filename);
+  ok = fuji_set_device_filename(mode, host_slot, TEST_DEVICE_SLOT, g.device_filename.filename);
+  TEST("fuji_set_device_filename restores the original", ok);
   ok = fuji_get_device_filename(TEST_DEVICE_SLOT, g.device_filename.read_back);
   TEST("fuji_get_device_filename reads back original value", ok);
   TEST("Set filename matches read-back value", strcmp(g.device_filename.read_back, g.device_filename.filename) == 0);
