@@ -36,6 +36,7 @@
 #include "net5plus.h"
 #include "http.h"
 #include "html.h"
+#include "image.h"
 #include "parserr.h"
 #include "clock.h"
 #include "disk.h"
@@ -187,6 +188,11 @@ int main(void)
   test_html_parse_query();
   test_html_iterate();
   test_html_colon_selector();
+
+  /* image.h */
+  test_image_parse();
+  test_image_bad_output();
+  test_image_not_an_image();
 #endif // HTML_TESTS
 
 #if PARSE_ERROR_TESTS

@@ -11,6 +11,7 @@
 - [pmd85] bus_ready() discards unread Becker data first, so bytes left from an earlier reply aren't taken as the ready answer
 - [pmd85] fuji_read_directory() with FUJI_DIR_FLAG_ADDITIONAL_DATA, and so fuji_file_stat(), return the right file size
 - `PARSER_IMAGE` parser mode, converting an image to screen data (needs fujinet-firmware #2717)
+- network_image_parse() converts the image on an open channel to the screen data an option string describes, e.g. `format=atari-gr9;fit=contain`
 - [adam] fuji_get_device_enabled_status() reports whether a drive is on (needs fujinet-firmware #2852)
 - [adam] fuji_enable_device(), fuji_disable_device() and fuji_get_device_enabled_status() take a FUJI_DEVICEID_*, not only an AdamNet ID
 - [adam] A command FujiNet refuses no longer waits out the reply timeout before failing

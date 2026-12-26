@@ -14,6 +14,7 @@
 #define FN_BROKEN_network_set_line_ending
 #define FN_BROKEN_network_html_parse
 #define FN_BROKEN_network_html_query
+#define FN_BROKEN_network_image_parse
 #define FN_BROKEN_network_accept
 
 // Sending a bare NET_PARSE takes the NETCALL()/NETCMD_ macros, which first
