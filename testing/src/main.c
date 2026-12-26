@@ -148,6 +148,7 @@ int main(void)
 #if NETWORK2_TESTS
   /* net5plus.h - the v5 command additions */
   test_net2_accept();
+  test_net2_proceed();
   test_net2_short_read();
   test_net2_seek_tell();
   test_net2_seek_errors();

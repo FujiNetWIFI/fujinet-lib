@@ -341,10 +341,20 @@ uint8_t network_unit(const char *devicespec);
 FN_ERR network_accept(const char* devicespec);
 extern size_t network_json_strip_newlines(char *buffer, size_t buflen);
 
-/* Returns true if the network has data/error ready */
-extern bool network_proceed(void);
-/* Returns true if the hardware supports checking a proceed pin */
-extern bool network_has_proceed(void);
+/* network_proceed(): true if the network has data/error ready; always true
+   where there is no proceed signal. network_has_proceed(): true if the
+   hardware supports checking a proceed pin. */
+#if defined(FUJI_PLATFORM_COCO)
+extern bool network_proceed_coco(void);
+extern bool network_has_proceed_coco(void);
+#define network_proceed() network_proceed_coco()
+#define network_has_proceed() network_has_proceed_coco()
+#else /* ! FUJI_PLATFORM_COCO */
+extern bool network_proceed_common(void);
+extern bool network_has_proceed_common(void);
+#define network_proceed() network_proceed_common()
+#define network_has_proceed() network_has_proceed_common()
+#endif /* FUJI_PLATFORM_COCO */
 /* Set the native end-of-line string for use with translation */
 extern FN_ERR network_set_eol(const char *devicespec, const char *eol);
 
