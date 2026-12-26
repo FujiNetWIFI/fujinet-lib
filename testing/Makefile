@@ -84,7 +84,7 @@ include ../makefiles/toplevel-rules.mk
 # Undefined leaves that menu off. Pinned, because finding the latest release
 # goes through the GitHub API, whose rate limit CI runs hit.
 COCOMENU = 1.0.0
-ADAMMENU = 1.0.1
+ADAMMENU = 1.0.2
 MSDOSMENU = 1.0.0
 # fb64 has no versions: empty fetches it from FujiNetWIFI/assets
 C64MENU =
