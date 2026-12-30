@@ -1,5 +1,7 @@
 EXEC_SUFFIX = .tap
 LIBRARY = $(R2R_PD)/$(PRODUCT_BASE).$(PLATFORM).lib
+# 0 for a project that writes its own tape
+CREATE_APP_ZXSPECTRUM ?= 1
 
 MWD := $(realpath $(dir $(lastword $(MAKEFILE_LIST)))..)
 include $(MWD)/common.mk
@@ -9,7 +11,7 @@ include $(MWD)/toolchains/z88dk.mk
 ZXSPECTRUM_FLAGS = +zx
 CFLAGS += $(ZXSPECTRUM_FLAGS)
 LDFLAGS += $(ZXSPECTRUM_FLAGS)
-ifneq ($(IS_LIBRARY),1)
+ifeq ($(IS_LIBRARY)$(CREATE_APP_ZXSPECTRUM),01)
   LDFLAGS += -create-app
 endif
 

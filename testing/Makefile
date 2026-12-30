@@ -77,6 +77,24 @@ clipbord_CFLAGS = -DCLIPBOARD_TESTS=1
 netproto_CFLAGS = -DNETPROTO_TESTS=1
 wifi_CFLAGS = -DWIFI_TESTS=1
 
+# The FujiNet cart's mailbox survives boot only if the image keeps clear of it
+# and carries the "FUJI" claim the romstamp writes.
+CONSOLE_DIR := $(CURDIR)/console
+ifeq ($(PLATFORM),atari5200)
+  CONSOLE_MAP = $(EXECUTABLE:.bin=.map)
+else ifeq ($(PLATFORM),nes)
+  CONSOLE_MAP = $(EXECUTABLE:.nes=.map)
+endif
+
+ifneq ($(filter atari5200 nes,$(PLATFORM)),)
+LDFLAGS += $(if $(filter 1,$(IS_LIBRARY)),,-C $(CONSOLE_DIR)/$(PLATFORM)-fujinet.cfg -m $(CONSOLE_MAP))
+
+.DELETE_ON_ERROR:
+
+$(PLATFORM)/executable-post::
+	$(CONSOLE_DIR)/$(PLATFORM)-romstamp.py --stamp --map $(CONSOLE_MAP) $(EXECUTABLE)
+endif
+
 include ../makefiles/toplevel-rules.mk
 
 # Each test menu is chosen like FUJINET_LIB: empty for the latest release, a
