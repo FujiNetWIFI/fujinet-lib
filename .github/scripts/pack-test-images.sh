@@ -6,9 +6,10 @@ set -e
 out=$(realpath -m "$1")
 cd testing/r2r
 
-# Image and program extensions per platform, plus the Adam .ddp boot loaders.
+# Image and program extensions per platform, plus the Adam .ddp boot loaders
+# and the 5200 carts.
 EXTS="atr po dsk img imd ddp prg d64 lnx cas ptp mrm abs COM tap cmd"
-set -- -name '*_BOOTSTRAP.bin'
+set -- -name '*_BOOTSTRAP.bin' -o -path './atari5200/*.bin'
 for ext in $EXTS; do
   set -- "$@" -o -name "*.$ext"
 done
