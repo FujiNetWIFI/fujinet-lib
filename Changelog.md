@@ -15,6 +15,7 @@
 - [adam] fuji_enable_device(), fuji_disable_device() and fuji_get_device_enabled_status() take a FUJI_DEVICEID_*, not only an AdamNet ID
 - [adam] A command FujiNet refuses no longer waits out the reply timeout before failing
 - [coleco] A network call the cart answers after 91 s is no longer taken for the next call's reply
+- [atari5200] Boot a loaded ROM image with fuji_user_rom_status() and fuji_enable_user_rom(), as on NES and ColecoVision
 
 ## [5.1.1] 2026-11-11
 
