@@ -8,6 +8,9 @@ include $(MWD)/toolchains/z88dk.mk
 TRS80M1_FLAGS = +trs80 -subtype=disk
 CFLAGS += $(TRS80M1_FLAGS) -D__TRS80M1__
 LDFLAGS += $(TRS80M1_FLAGS)
+# -subtype=disk has no file I/O of its own, and stdio won't link without it.
+# Comes last so a project's own library (such as -ltrsdos) is used instead.
+LIBS += -lndos
 ifneq ($(IS_LIBRARY),1)
   LDFLAGS += -create-app
 endif

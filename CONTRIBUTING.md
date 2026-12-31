@@ -41,7 +41,7 @@ build you mean to trust. Releases are in `README.md`.
 - `bus/<platform>/`: each platform's bus code, and its own version of any function that has to
   differ there. `h89-cpm` and `h89-hdos` share `bus/h89/`.
 - `testing/`: the test programs; see Tests.
-- `makefiles/`: the shared build rules. Don't change them for one platform's needs.
+- `mekkogx/`: the shared build rules. Don't change them for one platform's needs.
 
 ## Design principles
 

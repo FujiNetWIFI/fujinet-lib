@@ -4,11 +4,10 @@
 /*
   Atari 5200 facilities the cross-platform API has no place for.
 
-  A FujiNet client is a 32K image at $4000-$BFFF built through MekkoGX's
-  atari5200.mk: cc65's own crt0 starts it through the BIOS, the linker
-  config puts ROM around the cart's mailbox at $B000-$B7FF (the console's 16K
-  of RAM holds DATA, BSS, the heap and the C stack), and
-  atari5200-romstamp.py writes the "FUJI" claim at $BFE0 and checks the
+  A FujiNet client is a 32K image at $4000-$BFFF: cc65's own crt0 starts it
+  through the BIOS, the linker config puts ROM around the cart's mailbox at
+  $B000-$B7FF (the console's 16K of RAM holds DATA, BSS, the heap and the C
+  stack), and atari5200-romstamp.py writes the "FUJI" claim at $BFE0 and checks the
   mailbox's rules. None of that is in the lib; the lib is the bus.
 
   The 5200's cart edge has no R/W line: never store into $4000-$BFFF. The

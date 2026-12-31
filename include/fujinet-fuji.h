@@ -478,8 +478,8 @@ enum FujiCartControl
 };
 #endif
 
-#if defined(FUJI_PLATFORM_NES) || defined(FUJI_PLATFORM_COLECO) \
- || defined(FUJI_PLATFORM_ZXSPECTRUM)
+#if defined(FUJI_PLATFORM_ATARI5200) || defined(FUJI_PLATFORM_NES) \
+ || defined(FUJI_PLATFORM_COLECO) || defined(FUJI_PLATFORM_ZXSPECTRUM)
 /* fuji_user_rom_status() values */
 enum FujiUserRomState
 {
@@ -505,13 +505,14 @@ extern uint8_t fuji_user_rom_status(FujiUserRomProgress *progress);
 #endif
 
 #if defined(FUJI_PLATFORM_COCO) || defined(FUJI_PLATFORM_MSX) \
- || defined(FUJI_PLATFORM_NES) || defined(FUJI_PLATFORM_COLECO) \
- || defined(FUJI_PLATFORM_ZXSPECTRUM)
+ || defined(FUJI_PLATFORM_ATARI5200) || defined(FUJI_PLATFORM_NES) \
+ || defined(FUJI_PLATFORM_COLECO) || defined(FUJI_PLATFORM_ZXSPECTRUM)
 /**
  * @brief Switches the FujiNet cartridge to its user ROM, as CONFIG does to boot it.
  * CoCo: the cartridge then pulses RESET; without one (e.g. a Becker port) this
  * returns. MSX: jumps to 0 afterward, the way CONFIG does, so it never returns.
  * NES, ColecoVision: starts the image once fuji_user_rom_status() is READY; never returns.
+ * Atari 5200: the same, but returns if the cart never armed the swap.
  * ZX Spectrum: the card resets into the image; returns if it has none.
  */
 extern void fuji_enable_user_rom(void);
