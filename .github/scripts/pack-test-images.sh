@@ -8,7 +8,7 @@ cd testing/r2r
 
 # Image and program extensions per platform, plus the Adam .ddp boot loaders
 # and the 5200 carts.
-EXTS="atr po dsk img imd ddp prg d64 lnx cas ptp mrm abs COM tap cmd"
+EXTS="atr po dsk img imd ddp prg d64 lnx cas ptp mrm abs COM tap cmd nes"
 set -- -name '*_BOOTSTRAP.bin' -o -path './atari5200/*.bin'
 for ext in $EXTS; do
   set -- "$@" -o -name "*.$ext"
