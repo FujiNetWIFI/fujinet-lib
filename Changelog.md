@@ -17,6 +17,7 @@
 - [adam] A command FujiNet refuses no longer waits out the reply timeout before failing
 - [coleco] A network call the cart answers after 91 s is no longer taken for the next call's reply
 - [atari5200] Boot a loaded ROM image with fuji_user_rom_status() and fuji_enable_user_rom(), as on NES and ColecoVision
+- [apple2] Network calls work on the IIc Plus again (needs firmware 1.6.1 or later to use more than N1:)
 
 ## [5.1.1] 2026-11-11
 
