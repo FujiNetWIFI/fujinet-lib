@@ -95,7 +95,7 @@ $(PLATFORM)/executable-post::
 	$(CONSOLE_DIR)/$(PLATFORM)-romstamp.py --stamp --map $(CONSOLE_MAP) $(EXECUTABLE)
 endif
 
-include ../makefiles/toplevel-rules.mk
+include ../mekkogx/toplevel-rules.mk
 
 # Each test menu is chosen like FUJINET_LIB: empty for the latest release, a
 # version such as 1.0.0, a git URL (#branch optional) or a directory.

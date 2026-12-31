@@ -47,7 +47,7 @@ PLATFORM_COMBOS = \
   trs80m1+=fujiversal,portslip \
   zxspectrum+=fujiversal,fujimail
 
-include makefiles/toplevel-rules.mk
+include mekkogx/toplevel-rules.mk
 
 # If you need to add extra platform-specific steps, do it below:
 #   coco/r2r:: coco/custom-step1
