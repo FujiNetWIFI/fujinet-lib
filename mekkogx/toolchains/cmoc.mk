@@ -1,12 +1,12 @@
-CC_DEFAULT ?= cl65
+CC_DEFAULT ?= cmoc
 AS_DEFAULT ?= $(CC_DEFAULT)
 LD_DEFAULT ?= $(CC_DEFAULT)
-AR_DEFAULT ?= ar65
+AR_DEFAULT = lwar
 
 include $(MWD)/tc-common.mk
 
-CFLAGS += -O --cpu 6502
-ASFLAGS += --cpu 6502
+CFLAGS += --intdir=$(OBJ_DIR)
+ASFLAGS +=
 LDFLAGS +=
 
 DSTRING_OPEN = '"
@@ -18,38 +18,38 @@ ifneq ($(FUJINET_LIB_VERSION),)
   CFLAGS += -DFNLIB_VERSION_FULL='"$(FUJINET_LIB_VERSION)"'
 endif
 
+# Needed because of using sed on error messages
+SHELL = /bin/bash -o pipefail
+
 define include-dir-flag
-  --include-dir $1
+  -I$1
 endef
 
 define asm-include-dir-flag
-  --asm-include-dir $1
+  -I$1
 endef
 
 define library-dir-flag
-  --lib-path $1
+  -L$1
 endef
 
 define library-flag
-  $1
+  -l$1
 endef
 
 define link-lib
-  $(AR) a $1 $2
+  $(RM) $@
+  $(AR) -a -r $@ $^
 endef
 
 define link-bin
-  $(LD) -vm -t $(PLATFORM) $(LDFLAGS) $2 $(LIBS) -o $1
+  $(LD) -o $1 $(LDFLAGS) $2 $(LIBS)
 endef
 
 define compile
-  $(CC) -l $(basename $1).lst \
-        --create-dep $(1:.o=.d) \
-        -c $(CFLAGS) -t $(PLATFORM) -o $1 $2
+  $(CC) -c $(CFLAGS) --deps=$(1:.o=.d) -o $1 $2
 endef
 
 define assemble
-  $(AS) -l $(basename $1).lst \
-        --create-dep $(1:.o=.d) \
-        -c $(ASFLAGS) -t $(PLATFORM) -o $1 $2
+  $(AS) -c $(ASFLAGS) -o $1 $2 2>&1 | sed -e 's/^\(.*\)(\([0-9][0-9]*\)) :/\1:\2:/'
 endef

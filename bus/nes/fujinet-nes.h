@@ -1,8 +1,8 @@
 #ifndef FUJINET_NES_H
 #define FUJINET_NES_H
 
-/* NES-only facilities. Build through makefiles/platforms/nes.mk: its linker config keeps $FFF0-$FFF9 clear
-   for the "FUJI" claim that nes-romstamp.py writes, without which the cart shuts the mailbox down at boot. */
+/* NES-only facilities. A client's linker config keeps $FFF0-$FFF9 clear for the "FUJI" claim that
+   nes-romstamp.py writes, without which the cart shuts the mailbox down at boot. */
 
 #include <fujinet-int.h>
 

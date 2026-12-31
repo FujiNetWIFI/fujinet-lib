@@ -58,6 +58,7 @@ def main():
   pas_path = pascal_files[0]
 
   workdir = os.path.abspath(os.path.dirname(pas_path))
+  tfile = ptemp = None
   if assembly_files:
     tfile = tempfile.NamedTemporaryFile(mode="w+t", suffix=".rc", dir=workdir,
                                         delete_on_close=False)
