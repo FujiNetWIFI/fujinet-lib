@@ -31,7 +31,9 @@ char cgetc(void)
   return '\r';
 }
 
-/* The screen does not scroll: when it is full, wait for a button and start again at the top. */
+/* The screen does not scroll: text stops one row short, and when that is full the last row
+ * asks for a button and the page starts again at the top. conio's LF only moves down a row, so
+ * a newline sends the cursor to column 0 first. */
 int __fastcall__ write(int fd, const void *buf, unsigned count)
 {
   const char *p = (const char *) buf;
@@ -41,12 +43,17 @@ int __fastcall__ write(int fd, const void *buf, unsigned count)
   (void) fd;
   screensize(&cols, &rows);
   for (n = 0; n < count; n++) {
-    if (wherey() >= rows - 1 && p[n] == '\n') {
-      cputs("\n-- press A --");
+    if (wherey() >= rows - 2 && (p[n] == '\n' || wherex() >= cols - 1)) {
+      gotoxy(0, rows - 1);
+      cputs("-- press A --");
       cgetc();
       clrscr();
-      continue;
+      gotoxy(0, 0); /* cc65's NES clrscr() leaves the cursor where it was */
+      if (p[n] == '\n')
+        continue;
     }
+    if (p[n] == '\n')
+      cputc('\r');
     cputc(p[n]);
   }
 
