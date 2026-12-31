@@ -70,7 +70,7 @@ static void coco_init_cd(void)
   return;
 }
 
-bool network_has_proceed(void)
+bool network_has_proceed_coco(void)
 {
   HDB_TYPE type;
 
@@ -92,10 +92,13 @@ bool network_has_proceed(void)
   return _path != PROCEED_NONE;
 }
 
-bool network_proceed(void)
+bool network_proceed_coco(void)
 {
   if (_path == PROCEED_UNKNOWN)
-    network_has_proceed();
+    network_has_proceed_coco();
+
+  if (_path == PROCEED_NONE)
+    return true;
 
   if (_path == PROCEED_CART) {
     if (*CART_IO_CONTROL & CART_NOTIFY) {
