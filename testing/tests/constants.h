@@ -121,6 +121,9 @@
 /* Page of four small <a> anchors ("1".."4") for HTML query iteration */
 #define NET_LINKS_URL   "N1:" HTTPBIN_BASE "/links/5/0"
 
+/* Small JPEG for the image parser tests */
+#define NET_IMAGE_URL   "N1:" HTTPBIN_BASE "/image/jpeg"
+
 /* UDP channel for the UDP tests; nothing is ever sent to NET_UDP_DEST */
 #define NET_UDP_SPEC    "N1:UDP://:5004/"
 #define NET_UDP_DEST    "N1:localhost:5005"
