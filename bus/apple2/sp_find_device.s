@@ -7,7 +7,6 @@
         .import         _sp_cmdlist
         .import         _sp_init
         .import         _sp_is_init
-        .import         _sp_nw_unit
         .import         _sp_payload
         .import         _sp_status
 

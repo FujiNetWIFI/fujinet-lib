@@ -15,6 +15,30 @@ typedef struct {
 } fujibus_packet;
 
 static fujibus_packet *fb_packet = (fujibus_packet *) sp_payload;
+
+// The IIc Plus rejects SmartPort calls with extra parameters, so the unit is
+// selected by its own control call. Overwrites sp_payload.
+static bool select_network_unit(uint8_t device)
+{
+  // 0 until the first select: an earlier program's unit may still be active
+  static uint8_t selected = 0;
+  uint8_t unit = device - FUJI_DEVICEID_NETWORK + 1;
+
+
+  if (unit == selected)
+    return true;
+
+  fb_packet->length = 1;
+  fb_packet->data[0] = unit;
+  if (!sp_control(sp_network, NETCMD_SET_CHANNEL)) {
+    selected = unit;
+    return true;
+  }
+
+  // Firmware without the command always uses unit 1
+  return unit == 1 && !selected;
+}
+
 bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields, ...)
 {
   bool is_status;
@@ -35,7 +59,8 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields, ...)
 #endif /* MIDI_SUPPORTED */
   else if (device >= FUJI_DEVICEID_NETWORK && device <= FUJI_DEVICEID_NETWORK_LAST) {
     sp_id = sp_get_network_id();
-    sp_nw_unit = device - FUJI_DEVICEID_NETWORK + 1;
+    if (sp_id && !select_network_unit(device))
+      return false;
   }
   else if (device >= FUJI_DEVICEID_PRINTER && device <= FUJI_DEVICEID_PRINTER_LAST)
     sp_id = sp_get_printer_id();
@@ -77,17 +102,11 @@ bool fuji_bus_call(uint8_t device, uint8_t fuji_cmd, uint8_t fields, ...)
 
     fb_packet->length = idx;
 
-    if (sp_id == sp_network)
-      sp_control_nw(sp_id, fuji_cmd);
-    else
-      sp_control(sp_id, fuji_cmd);
+    sp_control(sp_id, fuji_cmd);
   }
 
   if (is_status) {
-    if (sp_id == sp_network)
-      sp_status_nw(sp_id, fuji_cmd);
-    else
-      sp_status(sp_id, fuji_cmd);
+    sp_status(sp_id, fuji_cmd);
     if (!sp_error && (fields & FUJI_FIELD_REPLY)) {
       uint8_t *reply = va_arg(ap, uint8_t *);
       uint16_t reply_length = va_arg(ap, uint16_t);
@@ -118,15 +137,13 @@ uint16_t network_bus_read(uint8_t device, void *buffer, size_t length)
 
   if (device >= FUJI_DEVICEID_NETWORK && device <= FUJI_DEVICEID_NETWORK_LAST) {
     sp_id = sp_network;
-    sp_nw_unit = device - FUJI_DEVICEID_NETWORK + 1;
+    if (!select_network_unit(device))
+      return 0;
   }
 
   length = MIN(length, MAX_SMARTPORT_BLOCK);
 
-  if (sp_id == sp_network)
-    err = sp_read_nw(sp_id, length);
-  else
-    err = sp_read(sp_id, length);
+  err = sp_read(sp_id, length);
 
   if (err)
     return 0;
@@ -150,16 +167,14 @@ uint16_t network_bus_write(uint8_t device, const void *buffer, size_t length)
 
   if (device >= FUJI_DEVICEID_NETWORK && device <= FUJI_DEVICEID_NETWORK_LAST) {
     sp_id = sp_network;
-    sp_nw_unit = device - FUJI_DEVICEID_NETWORK + 1;
+    if (!select_network_unit(device))
+      return 0;
   }
 
   length = MIN(length, MAX_SMARTPORT_BLOCK);
   memcpy(&sp_payload[0], buffer, length);
 
-  if (sp_id == sp_network)
-    err = sp_write_nw(sp_id, length);
-  else
-    err = sp_write(sp_id, length);
+  err = sp_write(sp_id, length);
 
   if (err)
     return 0;

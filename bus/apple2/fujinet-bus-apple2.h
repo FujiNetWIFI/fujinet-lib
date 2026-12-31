@@ -22,14 +22,6 @@
 #define SP_CMD_READ             (8)
 #define SP_CMD_WRITE            (9)
 
-// These were increased by 1 to cater for the extra byte for the sub-device id of the network, i.e. Nx:
-#define SP_STATUS_PARAM_COUNT   (4)
-#define SP_CONTROL_PARAM_COUNT  (4)
-#define SP_OPEN_PARAM_COUNT     (2)
-#define SP_CLOSE_PARAM_COUNT    (2)
-#define SP_READ_PARAM_COUNT     (5)
-#define SP_WRITE_PARAM_COUNT    (5)
-
 #define SP_ERR_OK               (0x00)
 #define SP_ERR_BAD_CMD          (0x01)
 #define SP_ERR_BAD_PCNT         (0x02)
@@ -64,7 +56,6 @@ typedef struct {
 
   union {
     uint8_t code;
-    uint8_t nw_unit;
     uint24_t block;
     struct {
       uint16_t length;
@@ -83,9 +74,6 @@ extern uint8_t sp_cpm_id;
 extern uint8_t sp_fuji_id;
 extern uint8_t sp_modem_id;
 extern uint8_t sp_printer_id;
-
-// the sub-device network id, or unit
-extern uint8_t sp_nw_unit;
 
 // the general payload buffer
 extern uint8_t sp_payload[];
@@ -109,19 +97,11 @@ void sp_clr_payload(void);
 
 int8_t sp_call(uint8_t cmd);
 
-// these are the 'fuji' device versions
 int8_t sp_status(uint8_t dest, uint8_t statcode);
 int8_t sp_control(uint8_t dest, uint8_t ctrlcode);
 int8_t sp_read(uint8_t dest, uint16_t len);
 int8_t sp_open(uint8_t dest);
 int8_t sp_write(uint8_t dest, uint16_t len);
-
-// these versions send a network unit id in contorl data
-int8_t sp_status_nw(uint8_t dest, uint8_t statcode);
-int8_t sp_control_nw(uint8_t dest, uint8_t ctrlcode);
-int8_t sp_read_nw(uint8_t dest, uint16_t len);
-int8_t sp_open_nw(uint8_t dest);
-int8_t sp_write_nw(uint8_t dest, uint16_t len);
 
 
 // initilises the dispatch function and returns the network device id if found, else returns 0.
