@@ -19,6 +19,7 @@
 - network_proceed() and network_has_proceed() link on every platform; without a proceed signal, network_proceed() returns true
 - [atari5200] Boot a loaded ROM image with fuji_user_rom_status() and fuji_enable_user_rom(), as on NES and ColecoVision
 - [apple2] Network calls work on the IIc Plus again (needs firmware 1.6.1 or later to use more than N1:)
+- fuji_return_to_config() on every platform; it goes back to CONFIG on the Atari 5200 and returns false elsewhere
 
 ## [5.1.1] 2026-11-11
 

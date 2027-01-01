@@ -518,6 +518,19 @@ extern uint8_t fuji_user_rom_status(FujiUserRomProgress *progress);
 extern void fuji_enable_user_rom(void);
 #endif
 
+/**
+ * @brief Leaves the program for CONFIG.
+ * @return false if it can't; only the Atari 5200 can so far, and it returns
+ * only if the cart never armed the swap.
+ */
+#if defined(FUJI_PLATFORM_ATARI5200)
+extern bool fuji_return_to_config_atari5200(void);
+#define fuji_return_to_config() fuji_return_to_config_atari5200()
+#else
+extern bool fuji_return_to_config_common(void);
+#define fuji_return_to_config() fuji_return_to_config_common()
+#endif
+
 #ifdef FUJI_PLATFORM_MSX
 #define FUJI_CART_MODE_UNAPI_USER_ROM 0x3D
 #define FUJI_CART_MODE_UNAPI_BASIC    0x1C  /* No user ROM or CONFIG; boots to BASIC */
